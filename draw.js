@@ -71,18 +71,26 @@ function drawTurbo(tx, ty, bRat, heat) {
 }
 
 function drawBlower(bRat, now) {
+  const run = [[165, 96], [165, 150]];
+  pipe(run, 16, bRat > 0.05 ? '#38bdf8' : '#334155'); if (bRat > 0.03) flow(run, '#e0f2fe', 0.8, 3, now);
+  eCtx.save(); eCtx.strokeStyle = '#0b1220'; eCtx.lineWidth = 5; eCtx.setLineDash([7, 5]); eCtx.lineDashOffset = -now * state.rpm * 0.03;
+  eCtx.beginPath(); eCtx.moveTo(260, 65); eCtx.lineTo(256, 215); eCtx.moveTo(280, 65); eCtx.lineTo(284, 215); eCtx.stroke(); eCtx.restore();
+  eCtx.fillStyle = '#64748b'; eCtx.fillRect(236, 61, 24, 8);
+  [[270, 65, 10], [270, 215, 14]].forEach(([x, y, r]) => {
+    eCtx.save(); eCtx.translate(x, y); eCtx.rotate(state.crankAngle * 0.35);
+    eCtx.beginPath(); eCtx.arc(0, 0, r, 0, TAU); eCtx.fillStyle = '#334155'; eCtx.fill(); eCtx.strokeStyle = '#94a3b8'; eCtx.lineWidth = 2; eCtx.stroke();
+    eCtx.beginPath(); eCtx.moveTo(-r + 3, 0); eCtx.lineTo(r - 3, 0); eCtx.stroke(); eCtx.restore();
+  });
   const g = eCtx.createLinearGradient(0, 34, 0, 96);
   g.addColorStop(0, '#94a3b8'); g.addColorStop(0.5, '#cbd5e1'); g.addColorStop(1, '#475569');
   eCtx.save(); eCtx.shadowColor = '#38bdf8'; eCtx.shadowBlur = 16 * bRat;
-  eCtx.beginPath(); eCtx.roundRect(88, 34, 150, 62, 8); eCtx.fillStyle = g; eCtx.fill();
+  eCtx.beginPath(); eCtx.roundRect(88, 34, 154, 62, 8); eCtx.fillStyle = g; eCtx.fill();
   eCtx.lineWidth = 2; eCtx.strokeStyle = bRat > 0.5 ? '#f59e0b' : '#64748b'; eCtx.stroke(); eCtx.restore();
-  [[130, 1], [196, -1]].forEach(([x, dir]) => {
-    eCtx.save(); eCtx.translate(x, 65); eCtx.rotate(state.crankAngle * 0.35 * dir); eCtx.fillStyle = '#1e293b';
-    for (let k = 0; k < 3; k++) { eCtx.rotate(TAU / 3); eCtx.beginPath(); eCtx.ellipse(0, -13, 8, 16, 0, 0, TAU); eCtx.fill(); }
-    eCtx.restore();
+  [[142, 1, 0], [188, -1, Math.PI / 2]].forEach(([x, dir, ph]) => { // two meshing bi-lobe rotors
+    eCtx.save(); eCtx.translate(x, 65); eCtx.rotate(state.crankAngle * 0.35 * dir + ph);
+    eCtx.beginPath(); eCtx.ellipse(0, 0, 7, 27, 0, 0, TAU); eCtx.fillStyle = '#1e293b'; eCtx.fill();
+    eCtx.strokeStyle = '#475569'; eCtx.lineWidth = 1.5; eCtx.stroke(); eCtx.restore();
   });
-  eCtx.strokeStyle = '#111827'; eCtx.lineWidth = 6; eCtx.setLineDash([7, 5]); eCtx.lineDashOffset = -now * state.rpm * 0.03;
-  eCtx.beginPath(); eCtx.moveTo(238, 80); eCtx.lineTo(262, 205); eCtx.stroke(); eCtx.setLineDash([]);
 }
 
 function drawAll() {
@@ -136,7 +144,7 @@ function drawAll() {
   // induction + exhaust plumbing
   const tx = I4 ? 392 : 365, ty = 125, exA = I4 ? [330, 170] : [235, 130];
   const exCol = 'rgb(' + ((71 + heat * 184) | 0) + ',' + ((85 - heat * 35) | 0) + ',' + ((105 - heat * 90) | 0) + ')';
-  const exPts = [exA, c.blower ? [445, exA[1]] : [tx - 38, ty]], fl = 0.25 + state.rpm / state.redline * 1.1;
+  const exPts = c.blower ? [[70, 116], [46, 136], [6, 136]] : [exA, [tx - 38, ty]], fl = 0.25 + state.rpm / state.redline * 1.1;
   pipe(exPts, 9, exCol, heat > 0.3 ? heat * 14 : 0); flow(exPts, 'rgba(251,191,36,0.9)', fl, 6, now);
   if (c.blower) { drawBlower(bRat, now); }
   else {
@@ -154,7 +162,7 @@ function drawAll() {
   }
   eCtx.fillStyle = '#94a3b8'; eCtx.font = 'bold 10px sans-serif'; eCtx.textAlign = 'center';
   eCtx.fillText(c.name, I4 ? 205 : 170, 264);
-  eCtx.fillText(c.induct || '', c.blower ? 163 : tx, c.blower ? 112 : 190);
+  eCtx.fillText(c.induct || '', c.blower ? 163 : tx, c.blower ? 26 : 190);
 }
 
 function drawWheel(wx, wy, rimR) {
