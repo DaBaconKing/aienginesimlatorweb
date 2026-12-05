@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multi-Vehicle Powertrain & Tuning Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body tabindex="0" onclick="this.focus()">
+  <div class="header-bar">
+    <h1>Powertrain & ECU Tuning Sim</h1>
+    <button id="audioBtn" class="audio-btn" onclick="toggleAudio()">🔇 Enable Sound</button>
+  </div>
+
+  <div class="car-selector">
+    <button class="car-btn active" id="car-muscle" onclick="selectCar('muscle')">🐎 Muscle V8</button>
+    <button class="car-btn" id="car-supercar" onclick="selectCar('supercar')">🏎️ Supercar</button>
+    <button class="car-btn" id="car-hypercar" onclick="selectCar('hypercar')">👑 300+ MPH Hypercar</button>
+    <button class="car-btn" id="car-truck" onclick="selectCar('truck')">🛻 Diesel Truck</button>
+    <button class="car-btn" id="car-suv" onclick="selectCar('suv')">🚙 Sport SUV</button>
+    <button class="car-btn" id="car-tuner" onclick="selectCar('tuner')">⚡ JDM Tuner</button>
+  </div>
+
+  <div class="dashboard">
+    <!-- Left Column: Live Tuning Panel -->
+    <div class="card">
+      <div class="card-title">ECU & Mechanical Tuning</div>
+
+      <div class="tune-group">
+        <div class="tune-label"><span>Max Turbo Boost</span><b id="val-boost">16.5 PSI</b></div>
+        <input type="range" id="tune-boost" min="5" max="45" step="0.5" value="16.5" oninput="applyTune()">
+      </div>
+
+      <div class="tune-group">
+        <div class="tune-label"><span>Rev Limiter</span><b id="val-rpm">7,250 RPM</b></div>
+        <input type="range" id="tune-rpm" min="3000" max="11000" step="100" value="7250" oninput="applyTune()">
+      </div>
+
+      <div class="tune-group">
+        <div class="tune-label"><span>Final Drive Ratio</span><b id="val-fd">3.55 : 1</b></div>
+        <input type="range" id="tune-fd" min="2.20" max="5.00" step="0.05" value="3.55" oninput="applyTune()">
+      </div>
+
+      <div class="tune-group">
+        <div class="tune-label"><span>Chassis Weight</span><b id="val-mass">1.00x</b></div>
+        <input type="range" id="tune-mass" min="0.50" max="2.00" step="0.05" value="1.00" oninput="applyTune()">
+      </div>
+
+      <div class="tune-group">
+        <div class="tune-label"><span>Brake Caliper Force</span><b id="val-brake">23 G-Units</b></div>
+        <input type="range" id="tune-brake" min="10" max="45" step="1" value="23" oninput="applyTune()">
+      </div>
+
+      <button class="reset-btn" onclick="resetTune()">↺ Reset Factory Tune</button>
+    </div>
+
+    <!-- Center Column: Engine & Drivetrain Cutaways -->
+    <div class="card">
+      <div class="card-title">Engine Block & Forced Induction Cutaway</div>
+      <div class="canvas-container"><canvas id="engineCanvas" width="460" height="275"></canvas></div>
+      <div class="card-title" style="margin-top:14px">6-Speed Auto -> Driveshaft -> Wheel & Brake</div>
+      <div class="canvas-container"><canvas id="drivetrainCanvas" width="460" height="205"></canvas></div>
+      <div class="ecu-readout">
+        <span>TC: <b id="tcStatus">Open</b></span>
+        <span>Turbo: <b id="turboRpmVal">12k RPM</b></span>
+        <span>Rotor: <b id="rotorTempVal">120°F</b></span>
+        <span>Coolant: <b id="tempVal">165°F</b></span>
+      </div>
+    </div>
+
+    <!-- Right Column: Telemetry & Driver Controls -->
+    <div class="card">
+      <div class="card-title">Telemetry & Boost Controller</div>
+      <div class="gauges-grid">
+        <div class="gauge-box"><div class="gauge-val" id="rpmDisplay" style="color:var(--accent)">750</div><div class="gauge-label">Engine RPM</div></div>
+        <div class="gauge-box"><div class="gauge-val" id="speedDisplay">0</div><div class="gauge-label">Speed (MPH)</div></div>
+        <div class="gauge-box"><div class="gauge-val" id="boostDisplay" style="color:var(--amber)">-18.0</div><div class="gauge-label">Boost / Vac (PSI)</div></div>
+        <div class="gauge-box"><div class="gauge-val" id="hpDisplay" style="color:var(--green)">0</div><div class="gauge-label">Wheel HP</div></div>
+      </div>
+      <div class="bar-label"><span id="tachLabel">TACHOMETER (7,400 REDLINE)</span><span id="gearText" style="color:var(--green)">PARK</span></div>
+      <div class="rpm-bar-bg"><div class="rpm-bar-fill" id="rpmBar"></div></div>
+      <div class="bar-label"><span id="boostLabel">BOOST (16.5 PSI MAX)</span><span id="bovBadge" class="bov-tag">BOV READY</span></div>
+      <div class="rpm-bar-bg"><div class="boost-bar-fill" id="boostBar"></div></div>
+      <div class="card-title">Shifter (Keys 1-5) & Paddle Shifters (Q / E)</div>
+      <div class="shifter-row">
+        <button class="shift-btn active" onclick="setMode('P')" id="btn-P">P</button>
+        <button class="shift-btn" onclick="setMode('R')" id="btn-R">R</button>
+        <button class="shift-btn" onclick="setMode('N')" id="btn-N">N</button>
+        <button class="shift-btn" onclick="setMode('D')" id="btn-D">D</button>
+        <button class="shift-btn" onclick="setMode('M')" id="btn-M">M</button>
+      </div>
+      <div class="paddle-row">
+        <button class="paddle-btn" onclick="paddleDown()">◀ - DOWNSHIFT (Q)</button>
+        <button class="paddle-btn" onclick="paddleUp()">+ UPSHIFT (E) ▶</button>
+      </div>
+      <div class="card-title">Pedals (Hold W / S or Hold Boxes)</div>
+      <div class="pedals">
+        <div class="pedal-box" style="cursor:pointer;user-select:none" onpointerdown="keys.s=true" onpointerup="keys.s=false" onpointerleave="keys.s=false">
+          <div class="pedal-header"><span>Brake</span><span class="key-badge">S</span></div>
+          <div class="pedal-bar-bg"><div class="brake-fill" id="brakeBar"></div></div>
+        </div>
+        <div class="pedal-box" style="cursor:pointer;user-select:none" onpointerdown="keys.w=true" onpointerup="keys.w=false" onpointerleave="keys.w=false">
+          <div class="pedal-header"><span>Throttle</span><span class="key-badge">W</span></div>
+          <div class="pedal-bar-bg"><div class="throttle-fill" id="throttleBar"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="sim.js"></script>
+  <script src="cars.js"></script>
+  <script src="draw.js"></script>
+  <script src="ui.js"></script>
+  <script src="loop.js"></script>
+</body>
+</html>
