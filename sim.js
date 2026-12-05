@@ -50,26 +50,6 @@ function paddleDown() {
   }
 }
 
-let audioCtx = null, audioOn = false, v8Osc1, v8Osc2, v8Gain, turboOsc, turboGain;
-function toggleAudio() {
-  const btn = document.getElementById('audioBtn');
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    v8Osc1 = audioCtx.createOscillator(); v8Osc2 = audioCtx.createOscillator();
-    const f = audioCtx.createBiquadFilter(); v8Gain = audioCtx.createGain();
-    v8Osc1.type = 'sawtooth'; v8Osc2.type = 'triangle'; f.type = 'lowpass'; f.frequency.value = 340;
-    v8Osc1.connect(f); v8Osc2.connect(f); f.connect(v8Gain); v8Gain.connect(audioCtx.destination);
-    v8Osc1.start(); v8Osc2.start();
-    turboOsc = audioCtx.createOscillator(); turboGain = audioCtx.createGain();
-    turboOsc.type = 'sine'; turboGain.gain.value = 0;
-    turboOsc.connect(turboGain); turboGain.connect(audioCtx.destination); turboOsc.start();
-  }
-  audioOn = !audioOn;
-  audioOn ? audioCtx.resume() : audioCtx.suspend();
-  btn.textContent = audioOn ? '🔊 Sound On' : '🔇 Enable Sound';
-  btn.classList.toggle('on', audioOn);
-}
-
 function updatePhysics(dt) {
   const prevBoost = state.boostPsi, fd = currentCar.finalDrive;
   state.throttle += ((keys.w ? 1 : 0) - state.throttle) * Math.min(1, dt * 11);
@@ -136,17 +116,12 @@ function updatePhysics(dt) {
   if (state.rpm < state.idleRpm) state.rpm = state.idleRpm;
 
   const wRpm = (state.speedMph / (tireCircumferenceMiles * 60)) * (state.mode === 'R' ? -1 : 1);
-  state.crankAngle = (state.crankAngle + ((state.rpm / 60) * Math.PI * 2) * dt) % (Math.PI * 4);
+  const visRpm = 90 + 60 * Math.log(1 + state.rpm / 200); // compressed so the animation never strobes
+  state.crankAngle = (state.crankAngle + ((visRpm / 60) * Math.PI * 2) * dt) % (Math.PI * 4);
   state.turboAngle = (state.turboAngle + ((state.turboRpm / 60) * 0.15) * dt) % (Math.PI * 2);
   state.transInAngle = (state.transInAngle + ((inRpm / 60) * Math.PI * 2) * dt) % (Math.PI * 2);
   state.transOutAngle = (state.transOutAngle + ((outRpm / 60) * Math.PI * 2) * dt) % (Math.PI * 2);
-  state.wheelAngle = (state.wheelAngle + ((wRpm / 60) * Math.PI * 2) * dt) % (Math.PI * 2);
+  const visW = Math.sign(wRpm) * 60 * Math.log(1 + Math.abs(wRpm) / 60);
+  state.wheelAngle = (state.wheelAngle + ((visW / 60) * Math.PI * 2) * dt) % (Math.PI * 2);
 
-  if (audioOn && audioCtx) {
-    const now = audioCtx.currentTime, f = (state.rpm / 60) * 4 * currentCar.pitchMult;
-    v8Osc1.frequency.setTargetAtTime(f, now, 0.03); v8Osc2.frequency.setTargetAtTime(f * 0.5, now, 0.03);
-    v8Gain.gain.setTargetAtTime(state.limiterCut ? 0.02 : (0.06 + state.throttle * 0.14), now, 0.03);
-    turboOsc.frequency.setTargetAtTime(1200 + (state.turboRpm / 150000) * 4800, now, 0.05);
-    turboGain.gain.setTargetAtTime(Math.max(0, (state.turboRpm - 35000) / 115000) * 0.045, now, 0.05);
-  }
 }

@@ -31,6 +31,13 @@ const CARS = {
   }
 };
 
+Object.assign(CARS.muscle,   { cyl: 8, induct: 'TWIN-SCROLL TURBO', snd: { base: 58, odd: 0.35, clk: 0,   tw: 0.6 } });
+Object.assign(CARS.supercar, { cyl: 8, induct: 'TWIN TURBO',         snd: { base: 82, odd: 0.04, clk: 0,   tw: 0.5 } });
+Object.assign(CARS.hypercar, { cyl: 8, induct: 'TWIN TURBO',         snd: { base: 70, odd: 0.10, clk: 0,   tw: 0.9 } });
+Object.assign(CARS.truck,    { cyl: 8, induct: 'VGT TURBO',          snd: { base: 42, odd: 0.15, clk: 1.1, tw: 0.5 } });
+Object.assign(CARS.suv,      { cyl: 8, induct: 'ROOTS SUPERCHARGER', blower: true, snd: { base: 52, odd: 0.30, clk: 0, tw: 0 } });
+Object.assign(CARS.tuner,    { cyl: 4, induct: 'HIGH-BOOST TURBO',   snd: { base: 96, odd: 0.08, clk: 0,   tw: 1.0 } });
+
 let activeCarKey = 'muscle';
 let currentCar = Object.assign({}, CARS.muscle);
 

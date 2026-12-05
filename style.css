@@ -44,3 +44,5 @@ canvas { max-width:100%; height:auto; }
 .ecu-readout { margin-top:10px; font-size:0.73rem; color:var(--muted); display:flex; justify-content:space-between; background:#070b14; padding:8px 10px; border-radius:8px; border:1px solid var(--border); }
 .ecu-readout span b { color:var(--text); }
 @media (max-width: 1050px) { .dashboard { grid-template-columns:1fr; } }
+.audio-wrap { display:flex; align-items:center; gap:10px; }
+.audio-wrap input { width:90px; }

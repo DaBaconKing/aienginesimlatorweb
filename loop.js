@@ -29,20 +29,7 @@ function drawDrivetrain() {
   dCtx.strokeStyle = '#38bdf8'; dCtx.lineWidth = 2; dCtx.beginPath(); dCtx.moveTo(285, 118 + str); dCtx.lineTo(wx - 45, wy + str); dCtx.stroke();
 
   const rimR = 68 - currentCar.tireProfile;
-  dCtx.save(); dCtx.translate(wx, wy); dCtx.rotate(state.wheelAngle);
-  dCtx.beginPath(); dCtx.arc(0, 0, 74, 0, Math.PI * 2); dCtx.fillStyle = '#0f172a'; dCtx.fill();
-  dCtx.lineWidth = currentCar.tireProfile; dCtx.strokeStyle = '#1e293b'; dCtx.stroke();
-  dCtx.strokeStyle = '#475569'; dCtx.lineWidth = 2;
-  for (let t = 0; t < 12; t++) { dCtx.rotate(Math.PI / 6); dCtx.beginPath(); dCtx.moveTo(67, 0); dCtx.lineTo(75, 0); dCtx.stroke(); }
-  dCtx.beginPath(); dCtx.arc(0, 0, rimR, 0, Math.PI * 2); dCtx.strokeStyle = currentCar.rimColor; dCtx.lineWidth = 4; dCtx.stroke();
-
-  const heat = Math.max(0, (state.rotorTemp - 250) / 1000);
-  dCtx.beginPath(); dCtx.arc(0, 0, rimR - 14, 0, Math.PI * 2);
-  dCtx.fillStyle = heat > 0.05 ? 'rgba(239,68,68,' + (0.2 + heat * 0.8) + ')' : '#334155'; dCtx.fill();
-  dCtx.strokeStyle = currentCar.rimColor; dCtx.lineWidth = 5;
-  for (let s = 0; s < 5; s++) { dCtx.rotate((Math.PI * 2) / 5); dCtx.beginPath(); dCtx.moveTo(0, 0); dCtx.lineTo(rimR - 2, 0); dCtx.stroke(); }
-  dCtx.beginPath(); dCtx.arc(0, 0, 10, 0, Math.PI * 2); dCtx.fillStyle = '#38bdf8'; dCtx.fill();
-  dCtx.restore();
+  drawWheel(wx, wy, rimR);
 
   dCtx.fillStyle = state.brake > 0.1 ? '#ef4444' : '#b91c1c'; dCtx.fillRect(wx - (rimR - 8), wy - 20, 16, 40);
   dCtx.strokeStyle = '#334155'; dCtx.lineWidth = 2; dCtx.beginPath(); dCtx.moveTo(300, 174); dCtx.lineTo(445, 174); dCtx.stroke();
@@ -54,4 +41,5 @@ setInterval(function() {
   drawAll();
   drawDrivetrain();
   updateUI();
+  updateAudio();
 }, 16);
