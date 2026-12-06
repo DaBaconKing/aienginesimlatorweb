@@ -8,7 +8,8 @@ h1 { font-size:1.25rem; text-transform:uppercase; color:var(--accent); }
 .car-selector { display:flex; gap:8px; max-width:1360px; width:100%; margin-bottom:14px; flex-wrap:wrap; }
 .car-btn { flex:1; min-width:120px; padding:8px 6px; background:var(--panel); border:1px solid var(--border); color:var(--muted); font-weight:700; font-size:0.8rem; border-radius:8px; cursor:pointer; }
 .car-btn.active { background:var(--amber); color:#090d16; border-color:var(--amber); }
-.dashboard { display:grid; grid-template-columns:260px 1.1fr 0.95fr; gap:14px; max-width:1360px; width:100%; }
+.dashboard { display:grid; grid-template-columns:260px 1.65fr 1fr; gap:14px; max-width:1360px; width:100%; }
+#chassisCanvas { cursor:default; }
 .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:15px; }
 .card-title { font-size:0.75rem; text-transform:uppercase; color:var(--muted); margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:6px; font-weight:700; }
 .tune-group { margin-bottom:14px; background:#070b14; padding:10px; border-radius:8px; border:1px solid var(--border); }

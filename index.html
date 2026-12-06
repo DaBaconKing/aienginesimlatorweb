@@ -73,12 +73,10 @@
       <button class="reset-btn" onclick="resetTune()">↺ Reset Factory Tune</button>
     </div>
 
-    <!-- Center Column: Engine & Drivetrain Cutaways -->
+    <!-- Center Column: One merged chassis, no body -->
     <div class="card">
-      <div class="card-title">Engine Block & Forced Induction Cutaway</div>
-      <div class="canvas-container"><canvas id="engineCanvas" width="460" height="275"></canvas></div>
-      <div class="card-title" style="margin-top:14px">6-Speed Auto -> Driveshaft -> Wheel & Brake</div>
-      <div class="canvas-container"><canvas id="drivetrainCanvas" width="460" height="205"></canvas></div>
+      <div class="card-title">Car Frame — Engine, Induction, Trans, Driveshaft, Diff &amp; Wheels</div>
+      <div class="canvas-container"><canvas id="chassisCanvas" width="900" height="300"></canvas></div>
       <div class="ecu-readout">
         <span>TC: <b id="tcStatus">Open</b></span>
         <span>Turbo: <b id="turboRpmVal">12k RPM</b></span>
@@ -138,10 +136,10 @@
   </div>
   <script src="sim.js"></script>
   <script src="cars.js"></script>
-  <script src="draw.js"></script>
   <script src="ui.js"></script>
   <script src="audio.js"></script>
   <script src="dyno.js"></script>
+  <script src="chassis.js"></script>
   <script src="loop.js"></script>
 </body>
 </html>

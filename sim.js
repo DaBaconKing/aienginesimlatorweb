@@ -121,6 +121,7 @@ function updatePhysics(dt) {
     outRpm = (state.speedMph / (tireCircumferenceMiles * 60)) * fd * (state.mode === 'R' ? -1 : 1);
     inRpm = Math.abs(outRpm) * ratio;
   }
+  state.outRpm = outRpm;
 
   if (state.rpm < state.idleRpm) state.rpm = state.idleRpm;
 
