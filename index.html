@@ -50,6 +50,26 @@
         <input type="range" id="tune-brake" min="10" max="45" step="1" value="23" oninput="applyTune()">
       </div>
 
+      <div class="tune-group">
+        <div class="tune-label"><span>Ignition Timing</span><b id="val-timing">+0°</b></div>
+        <input type="range" id="tune-timing" min="-10" max="10" step="1" value="0" oninput="applyTune()">
+      </div>
+
+      <div class="tune-group">
+        <div class="tune-label"><span>Turbo Size (small = fast spool)</span><b id="val-turbo">1.00x</b></div>
+        <input type="range" id="tune-turbo" min="0.6" max="1.6" step="0.05" value="1" oninput="applyTune()">
+      </div>
+
+      <div class="tune-group">
+        <div class="tune-label"><span>Tire Grip</span><b id="val-grip">0.85 g</b></div>
+        <input type="range" id="tune-grip" min="0.5" max="1.8" step="0.05" value="0.85" oninput="applyTune()">
+      </div>
+
+      <div class="tune-group">
+        <div class="tune-label"><span>Aero Drag</span><b id="val-aero">1.00x</b></div>
+        <input type="range" id="tune-aero" min="0.6" max="1.6" step="0.05" value="1" oninput="applyTune()">
+      </div>
+
       <button class="reset-btn" onclick="resetTune()">↺ Reset Factory Tune</button>
     </div>
 
@@ -67,7 +87,8 @@
       </div>
     </div>
 
-    <!-- Right Column: Telemetry & Driver Controls -->
+    <!-- Right Column: Telemetry + Dyno -->
+    <div class="col">
     <div class="card">
       <div class="card-title">Telemetry & Boost Controller</div>
       <div class="gauges-grid">
@@ -104,12 +125,23 @@
         </div>
       </div>
     </div>
+    <div class="card">
+      <div class="card-title">Chassis Dyno (wheel HP and torque)</div>
+      <div class="canvas-container"><canvas id="dynoCanvas" width="420" height="230"></canvas></div>
+      <div class="ecu-readout"><span>Peak HP: <b id="dynoHp">-</b></span><span>Peak TQ: <b id="dynoTq">-</b></span></div>
+      <div class="paddle-row" style="margin-top:10px">
+        <button class="paddle-btn" id="dynoBtn" onclick="toggleDyno()">▶ Run Dyno</button>
+        <button class="paddle-btn" onclick="clearDyno()">Clear Runs</button>
+      </div>
+    </div>
+    </div>
   </div>
   <script src="sim.js"></script>
   <script src="cars.js"></script>
   <script src="draw.js"></script>
   <script src="ui.js"></script>
   <script src="audio.js"></script>
+  <script src="dyno.js"></script>
   <script src="loop.js"></script>
 </body>
 </html>

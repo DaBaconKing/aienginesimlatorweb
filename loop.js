@@ -42,4 +42,5 @@ setInterval(function() {
   drawDrivetrain();
   updateUI();
   updateAudio();
+  drawDyno();
 }, 16);

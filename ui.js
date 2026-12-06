@@ -28,7 +28,7 @@ function updateUI() {
 
   document.getElementById('throttleBar').style.width = (state.throttle * 100) + '%';
   document.getElementById('brakeBar').style.width = (state.brake * 100) + '%';
-  document.getElementById('tcStatus').textContent = state.tcLocked ? 'Locked' : (state.mode === 'P' || state.mode === 'N' ? 'Open' : 'Slip');
+  document.getElementById('tcStatus').textContent = (state.spin && state.throttle > 0.3 && (state.mode === 'D' || state.mode === 'M')) ? 'Spin!' : state.tcLocked ? 'Locked' : (state.mode === 'P' || state.mode === 'N' ? 'Open' : 'Slip');
   document.getElementById('turboRpmVal').textContent = Math.round(state.turboRpm / 1000) + 'k RPM';
   document.getElementById('rotorTempVal').textContent = Math.round(state.rotorTemp) + '°F';
   document.getElementById('tempVal').textContent = Math.round(state.temp) + '°F';
