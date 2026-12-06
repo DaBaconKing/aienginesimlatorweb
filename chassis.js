@@ -3,7 +3,11 @@
 // center of the canvas with a stat readout; everything else dims.
 const ccv = document.getElementById('chassisCanvas'), cCtx = ccv.getContext('2d');
 const BASE_W = 900, BASE_H = 300, CX = BASE_W / 2, CY = 150;
-(function () { const r = Math.min(2, window.devicePixelRatio || 1); const w = ccv.width, h = ccv.height; ccv.style.width = w + 'px'; ccv.width = w * r; ccv.height = h * r; cCtx.scale(r, r); })();
+(function () { // scale the 900x300 drawing space up to the canvas's real (bigger) pixel size, then for DPR sharpness
+  const r = Math.min(2, window.devicePixelRatio || 1), w = ccv.width, h = ccv.height;
+  ccv.style.width = w + 'px'; ccv.width = w * r; ccv.height = h * r; cCtx.scale(r, r);
+  cCtx.scale(w / BASE_W, h / BASE_H);
+})();
 const TAU = Math.PI * 2;
 const v8Cyls = [
   { bank: -1, p: 0, off: 0, fire: 0 }, { bank: 1, p: 0, off: 0, fire: Math.PI * 3.5 },
